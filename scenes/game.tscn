@@ -1,0 +1,153 @@
+[gd_scene format=4]
+
+[ext_resource type="Texture2D" path="res://sprites/seasonal-tilesets/parallax_sky.png" id="1_kvuet"]
+[ext_resource type="Texture2D" path="res://sprites/seasonal-tilesets/parallax_clouds1.png" id="2_trtic"]
+[ext_resource type="Texture2D" path="res://sprites/seasonal-tilesets/parallax_clouds2.png" id="3_ir15t"]
+[ext_resource type="Texture2D" path="res://sprites/seasonal-tilesets/parallax_hills.png" id="4_ca42v"]
+[ext_resource type="Texture2D" path="res://sprites/seasonal-tilesets/parallax_foreground.png" id="5_rysoc"]
+[ext_resource type="Texture2D" path="res://sprites/seasonal-tilesets/background.png" id="6_ssvqc"]
+[ext_resource type="Texture2D" path="res://sprites/seasonal-tilesets/terrain.png" id="7_264po"]
+[ext_resource type="Texture2D" path="res://sprites/seasonal-tilesets/flowers.png" id="8_1kice"]
+[ext_resource type="Texture2D" path="res://sprites/seasonal-tilesets/water_frames.png" id="9_5newe"]
+[ext_resource type="Script" path="res://scripts/moving_platform.gd" id="10_37s47"]
+[ext_resource type="PackedScene" path="res://entities/player.tscn" id="11_bt5mj"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="12_e1j6l"]
+[ext_resource type="Texture2D" path="res://sprites/seasonal-tilesets/house_v1.png" id="13_pl11u"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bhx41"]
+texture = ExtResource("6_ssvqc")
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_qnb83"]
+sources/0 = SubResource("TileSetAtlasSource_bhx41")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sww3w"]
+texture = ExtResource("7_264po")
+4:1/0 = 0
+4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:2/0 = 0
+4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:3/0 = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0, -8, 0)
+2:3/0/physics_layer_0/polygon_0/one_way = true
+2:3/0/physics_layer_0/polygon_0/one_way_margin = 4.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_suyxu"]
+texture = ExtResource("8_1kice")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sgl2t"]
+texture = ExtResource("9_5newe")
+0:0/animation_frame_0/duration = 0.5
+0:0/animation_frame_1/duration = 0.5
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_qouja"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_sww3w")
+sources/1 = SubResource("TileSetAtlasSource_suyxu")
+sources/2 = SubResource("TileSetAtlasSource_sgl2t")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wljb1"]
+size = Vector2(32, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v2yb1"]
+atlas = ExtResource("7_264po")
+region = Rect2(64, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_js0lu"]
+atlas = ExtResource("7_264po")
+region = Rect2(64, 16, 16, 16)
+
+[node name="Game" type="Node2D" unique_id=782467310]
+
+[node name="FundoParalaxe" type="ParallaxBackground" parent="." unique_id=599329268]
+
+[node name="Ceu" type="ParallaxLayer" parent="FundoParalaxe" unique_id=228725503]
+position = Vector2(0, -32)
+motion_scale = Vector2(0, 0)
+motion_mirroring = Vector2(288, 0)
+
+[node name="Sprite" type="Sprite2D" parent="FundoParalaxe/Ceu" unique_id=1141081398]
+texture = ExtResource("1_kvuet")
+centered = false
+
+[node name="Nuvens1" type="ParallaxLayer" parent="FundoParalaxe" unique_id=1620897794]
+position = Vector2(0, -32)
+motion_scale = Vector2(0.1, 0)
+motion_mirroring = Vector2(288, 0)
+
+[node name="Sprite" type="Sprite2D" parent="FundoParalaxe/Nuvens1" unique_id=332627163]
+texture = ExtResource("2_trtic")
+centered = false
+
+[node name="Nuvens2" type="ParallaxLayer" parent="FundoParalaxe" unique_id=1533000811]
+position = Vector2(0, -32)
+motion_scale = Vector2(0.18, 0)
+motion_mirroring = Vector2(288, 0)
+
+[node name="Sprite" type="Sprite2D" parent="FundoParalaxe/Nuvens2" unique_id=1533637446]
+texture = ExtResource("3_ir15t")
+centered = false
+
+[node name="Colinas" type="ParallaxLayer" parent="FundoParalaxe" unique_id=1964714355]
+position = Vector2(0, -32)
+motion_scale = Vector2(0.4, 0)
+motion_mirroring = Vector2(288, 0)
+
+[node name="Sprite" type="Sprite2D" parent="FundoParalaxe/Colinas" unique_id=1412606919]
+texture = ExtResource("4_ca42v")
+centered = false
+
+[node name="Vegetacao" type="ParallaxLayer" parent="FundoParalaxe" unique_id=1947730908]
+position = Vector2(0, -32)
+motion_scale = Vector2(0.65, 0)
+motion_mirroring = Vector2(288, 0)
+
+[node name="Sprite" type="Sprite2D" parent="FundoParalaxe/Vegetacao" unique_id=1932187711]
+texture = ExtResource("5_rysoc")
+centered = false
+
+[node name="Fundo" type="TileMapLayer" parent="." unique_id=1276073477]
+z_index = -1
+tile_set = SubResource("TileSet_qnb83")
+
+[node name="Terreno" type="TileMapLayer" parent="." unique_id=2053368925]
+tile_map_data = PackedByteArray("AAAAAAsAAAAEAAEAAAABAAsAAAAEAAEAAAACAAsAAAAEAAEAAAADAAsAAAAEAAEAAAAEAAsAAAAEAAEAAAAFAAsAAAAEAAEAAAAHAAsAAAAEAAEAAAAIAAsAAAAEAAEAAAALAAsAAAAEAAEAAAAMAAsAAAAEAAEAAAANAAoAAAAEAAEAAAAOAAoAAAAEAAEAAAAPAAoAAAAEAAEAAAAQAAoAAAAEAAEAAAARAAoAAAAEAAEAAAASAAoAAAAEAAEAAAATAAoAAAAEAAEAAAAUAAoAAAAEAAEAAAAVAAoAAAAEAAEAAAAWAAoAAAAEAAEAAAAXAAoAAAAEAAEAAAAYAAoAAAAEAAEAAAASAAcAAAAEAAEAAAATAAcAAAAEAAEAAAAUAAcAAAAEAAEAAAAVAAcAAAAEAAEAAAAWAAcAAAAEAAEAAAAbAAoAAAAEAAEAAAAcAAoAAAAEAAEAAAAeAAgAAAACAAMAAAAfAAgAAAACAAMAAAAgAAgAAAACAAMAAAAiAAYAAAACAAMAAAAjAAYAAAACAAMAAAAkAAYAAAACAAMAAAAmAAQAAAACAAMAAAAnAAQAAAACAAMAAAAoAAQAAAACAAMAAAApAAQAAAACAAMAAAAqAAQAAAAEAAEAAAArAAQAAAAEAAEAAAAsAAQAAAAEAAEAAAAtAAQAAAAEAAEAAAAuAAQAAAAEAAEAAAAtAAgAAAAEAAEAAAAuAAgAAAAEAAEAAAAvAAgAAAAEAAEAAAAwAAgAAAAEAAEAAAAyAAgAAAAEAAEAAAAzAAgAAAAEAAEAAAA0AAgAAAAEAAEAAAA3AAgAAAAEAAEAAAA4AAgAAAAEAAEAAAA8AAgAAAAEAAEAAAA9AAgAAAAEAAEAAAA+AAgAAAAEAAEAAAA/AAgAAAAEAAEAAABAAAgAAAAEAAEAAABBAAgAAAAEAAEAAABCAAgAAAAEAAEAAABDAAgAAAAEAAEAAABEAAgAAAAEAAEAAABFAAgAAAAEAAEAAABGAAgAAAAEAAEAAABHAAgAAAAEAAEAAABIAAgAAAAEAAEAAABJAAgAAAAEAAEAAABHAAYAAAACAAMAAABIAAYAAAACAAMAAABJAAYAAAACAAMAAABKAAYAAAAEAAEAAABLAAYAAAAEAAEAAABMAAYAAAAEAAEAAABNAAYAAAAEAAEAAABOAAYAAAAEAAEAAAAEAAoAAQABAAAAAAAPAAkAAQACAAAAAAAXAAYAAQAAAAAAAAAsAAMAAQADAAAAAAA0AAcAAQABAAAAAABDAAcAAQACAAAAAAAGAAwAAgAAAAAAAAAJAAwAAgAAAAAAAAAKAAwAAgAAAAAAAAA=")
+tile_set = SubResource("TileSet_qouja")
+
+[node name="PlataformaMovel" type="AnimatableBody2D" parent="." unique_id=1918584157]
+position = Vector2(1000, 100)
+collision_mask = 0
+script = ExtResource("10_37s47")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlataformaMovel" unique_id=134682798]
+shape = SubResource("RectangleShape2D_wljb1")
+one_way_collision = true
+one_way_collision_margin = 4.0
+
+[node name="Grama0" type="Sprite2D" parent="PlataformaMovel" unique_id=584294105]
+position = Vector2(-16, -4)
+texture = SubResource("AtlasTexture_v2yb1")
+centered = false
+
+[node name="Grama1" type="Sprite2D" parent="PlataformaMovel" unique_id=264775975]
+position = Vector2(0, -4)
+texture = SubResource("AtlasTexture_js0lu")
+centered = false
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1495462780 instance=ExtResource("11_bt5mj")]
+position = Vector2(40, 166)
+script = ExtResource("12_e1j6l")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1698630321]
+current = true
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="Casa" type="Sprite2D" parent="." unique_id=223061193]
+position = Vector2(1224, 48)
+texture = ExtResource("13_pl11u")
